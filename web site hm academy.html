@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HM Academy</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#1a1f3a;
+      --bg-2:#212d47;
+      --panel:#252d42;
+      --panel-2:#2d3550;
+      --text:#edf0fb;
+      --muted:#aab4c8;
+      --line:#3f4a62;
+      --primary:#8b72f2;
+      --primary-2:#6f59c7;
+      --secondary:#5eb8f0;
+      --gold:#d8b36d;
+      --success:#65d5b7;
+      --shadow:0 18px 50px rgba(0,0,0,.3);
+      --shadow-strong:0 28px 80px rgba(0,0,0,.42);
+    }
+    body.light{
+      --bg:#f3f4fb;
+      --bg-2:#eceefa;
+      --panel:#ffffff;
+      --panel-2:#f8f9fd;
+      --text:#2a2e42;
+      --muted:#6c7281;
+      --line:#d9deeb;
+      --primary:#7a63d7;
+      --primary-2:#624db4;
+      --secondary:#4ba9df;
+      --gold:#c8994d;
+      --success:#4bbf9e;
+      --shadow:0 18px 50px rgba(125,104,212,.13);
+      --shadow-strong:0 26px 70px rgba(125,104,212,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      width:100%;
+      font-family:'Noto Sans Arabic',sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+      transition:background .35s ease,color .35s ease;
+    }
+    .site-bg{
+      background:
+        radial-gradient(circle at 12% 7%, rgba(139,114,255,.15), transparent 24%),
+        radial-gradient(circle at 84% 10%, rgba(94,184,240,.11), transparent 24%),
+        linear-gradient(180deg,var(--bg),var(--bg-2));
+    }
+    .glass-header{
+      background:rgba(26,31,58,.84);
+      backdrop-filter:blur(18px);
+      border-color:rgba(255,255,255,.08);
+    }
+    body.light .glass-header{
+      background:rgba(255,255,255,.9);
+      border-color:rgba(125,104,212,.13);
+    }
+    .nav-link{position:relative}
+    .nav-link::after{
+      content:"";
+      position:absolute;
+      right:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      border-radius:99px;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      transition:.28s ease;
+    }
+    .nav-link:hover::after{width:100%}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+      box-shadow:0 12px 28px rgba(125,104,212,.24);
+      transition:.3s ease;
+    }
+    .btn-primary:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 36px rgba(125,104,212,.38)}
+    .btn-outline{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      transition:.3s ease;
+    }
+    body.light .btn-outline{background:#fff}
+    .btn-outline:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 14px 28px rgba(125,104,212,.15)}
+    .theme-btn{
+      width:43px;height:43px;border-radius:999px;
+      border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      background:var(--panel);
+      color:var(--text);
+      transition:.25s ease;
+    }
+    .theme-btn:hover{color:var(--primary);border-color:var(--primary);transform:translateY(-2px) rotate(8deg)}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      min-height:calc(92 * min(var(--vh, 1vh), 1vh));
+      display:flex;
+      align-items:center;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:46px 46px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.2));
+      opacity:.32;
+    }
+    .orb{
+      position:absolute;border-radius:999px;filter:blur(12px);opacity:.44;
+      animation:floatOrb 8s ease-in-out infinite;
+    }
+    .orb.one{width:220px;height:220px;background:#6f56ff;top:12%;right:6%}
+    .orb.two{width:170px;height:170px;background:#2fa9ff;bottom:7%;left:7%;animation-delay:1.5s}
+    .orb.three{width:92px;height:92px;background:#d1a862;top:24%;left:28%;animation-delay:3s}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-20px) translateX(12px)}}
+    .hero-kicker{
+      box-shadow:0 0 0 1px rgba(139,114,255,.22),0 0 28px rgba(139,114,255,.16);
+      backdrop-filter:blur(8px);
+    }
+    .hero-title span{
+      background:linear-gradient(135deg,#fff 15%,#d8d0ff 40%,#9ed6f8 75%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    body.light .hero-title span{
+      background:linear-gradient(135deg,#3a2f5a 10%,#6d5cb8 52%,#4a9fd9 90%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .hero-visual{
+      position:relative;
+      max-width:560px;
+      margin-inline:auto;
+      transition:transform .2s ease-out;
+    }
+    .academy-logo-wrapper{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .academy-logo-glow{
+      position:absolute;inset:0;border-radius:50%;
+      background:radial-gradient(circle,rgba(125,104,212,.36),transparent 72%);
+      animation:logoPulse 3.2s ease-in-out infinite;
+      filter:blur(8px);
+    }
+    .academy-logo-inner{
+      position:relative;
+      z-index:2;
+      animation:logoFloat 4s ease-in-out infinite;
+    }
+    @keyframes logoPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.16);opacity:.95}}
+    @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .floating-badge{
+      position:absolute;z-index:5;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(37,45,66,.82);
+      backdrop-filter:blur(14px);
+      box-shadow:0 14px 30px rgba(0,0,0,.28);
+      animation:badgeFloat 5.5s ease-in-out infinite;
+    }
+    body.light .floating-badge{background:rgba(255,255,255,.9);border-color:rgba(125,104,212,.14)}
+    .floating-badge.one{top:11%;right:-8%;animation-delay:.3s}
+    .floating-badge.two{bottom:18%;left:-8%;animation-delay:1.2s}
+    .floating-badge.three{bottom:-2%;right:12%;animation-delay:2s}
+    @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .stat-card,.card,.course-card,.subject-card,.testimonial-card{
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      transition:.35s cubic-bezier(.2,.7,.2,1);
+    }
+    .stat-card:hover,.card:hover,.course-card:hover,.subject-card:hover,.testimonial-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--shadow-strong);
+      border-color:rgba(139,114,255,.42);
+    }
+    .section-muted{background:rgba(255,255,255,.015)}
+    body.light .section-muted{background:var(--bg-2)}
+    .icon-box{
+      background:linear-gradient(135deg,rgba(139,114,255,.18),rgba(119,202,255,.14));
+      color:var(--primary);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    .reveal{
+      opacity:0;
+      transform:translateY(34px);
+      transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.show{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+    .course-card{position:relative;overflow:hidden}
+    .course-card::before,.subject-card::before{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at 85% 10%,rgba(139,114,255,.16),transparent 35%);
+      opacity:0;transition:.3s ease;
+    }
+    .course-card:hover::before,.course-card.active::before,.subject-card:hover::before{opacity:1}
+    .course-card.active{border-color:rgba(139,114,255,.55);box-shadow:0 24px 60px rgba(111,86,255,.18)}
+    .course-toggle i{transition:transform .35s ease}
+    .course-card.active .course-toggle i{transform:rotate(180deg)}
+    .course-details{
+      max-height:0;opacity:0;overflow:hidden;margin-top:0;
+      transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .35s ease,margin-top .35s ease;
+    }
+    .course-card.active .course-details{max-height:260px;opacity:1;margin-top:18px}
+    .tiny-line{width:42px;height:3px;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+    .shine{position:relative;overflow:hidden}
+    .shine::after{
+      content:"";position:absolute;top:0;right:-120%;
+      width:55%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+      transform:skewX(-20deg);
+      transition:right .7s ease;
+    }
+    .shine:hover::after{right:140%}
+    .cta-glow{position:relative;overflow:hidden;box-shadow:0 25px 60px rgba(125,104,212,.26)}
+    .cta-glow::before{
+      content:"";position:absolute;inset:-50%;
+      background:radial-gradient(circle,rgba(255,255,255,.18),transparent 35%);
+      animation:ctaPulse 5s ease-in-out infinite;
+    }
+    @keyframes ctaPulse{0%,100%{transform:translate(-10%,0)}50%{transform:translate(12%,8%)}}
+    .quote-mark{
+      font-size:52px;
+      line-height:1;
+      color:var(--primary);
+      opacity:.8;
+      font-weight:800;
+    }
+    .stars{color:var(--gold)}
+    @media (max-width:768px){
+      .hero{min-height:auto}
+      .floating-badge.one{right:0;top:8%}
+      .floating-badge.two{left:0;bottom:9%}
+      .floating-badge.three{display:none}
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body data-template-id="__page-root" class="w-full" style="background: rgb(26, 31, 58);">
+  <header data-template-id="header-section" class="canva-header glass-header fixed top-0 inset-x-0 z-50 border-b" style="background: rgb(49, 33, 79);">
+   <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3">
+     <div data-template-id="brand-mark" class="canva-panel w-11 h-11 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, rgba(125, 104, 212, 0.23), rgba(94, 184, 240, 0.18)); color: rgb(155, 134, 255);">
+      <img src="5807523764428806203.jpg" alt="HM Academy logo" class="w-full h-full object-contain">
+     </div>
+     <div>
+      <h2 data-template-id="brand-name" class="canva-text leading-none" style="color: rgb(245, 247, 255); font-weight: 800; font-style: normal; font-size: 21px;">HM Academy</h2>
+      <p data-template-id="brand-subtitle" class="canva-text text-xs mt-1" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 11px;">Science • AI • Creativity</p>
+     </div></a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm">
+     <a data-template-id="nav-home" href="#home" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الرئيسية</a> <a data-template-id="nav-about" href="#about" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">من نحن</a> <a data-template-id="nav-courses" href="#courses" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الكورسات</a> <a data-template-id="nav-subjects" href="#subjects" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">المواد الدراسية</a> <a data-template-id="nav-testimonials" href="#testimonials" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الآراء</a> <a data-template-id="nav-contact" href="#contact" class="canva-link nav-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">تواصل معنا</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-3">
+     <button id="themeToggle" type="button" class="theme-btn" aria-label="تبديل الوضع"><i data-lucide="sun" class="w-5 h-5"></i></button> <a data-template-id="header-cta" href="#courses" class="canva-button btn-primary px-5 py-3 rounded-full text-sm font-semibold shine" style="background: linear-gradient(135deg, rgb(125, 104, 212), rgb(94, 184, 240)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">ابدأ الآن</a>
+    </div><button id="menuBtn" type="button" class="lg:hidden theme-btn" aria-label="فتح القائمة"><i data-lucide="menu" class="w-5 h-5"></i></button>
+   </div>
+   <div id="mobileMenu" class="hidden lg:hidden px-5 pb-5 border-t" style="border-color:var(--line);background:var(--panel)">
+    <div class="pt-4 flex flex-col gap-4 text-sm">
+     <a data-template-id="mobile-nav-home" href="#home" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الرئيسية</a> <a data-template-id="mobile-nav-about" href="#about" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">من نحن</a> <a data-template-id="mobile-nav-courses" href="#courses" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الكورسات</a> <a data-template-id="mobile-nav-subjects" href="#subjects" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">المواد الدراسية</a> <a data-template-id="mobile-nav-testimonials" href="#testimonials" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">الآراء</a> <a data-template-id="mobile-nav-contact" href="#contact" class="canva-link" style="color: rgb(219, 225, 244); font-weight: 500; font-style: normal; font-size: 16px;">تواصل معنا</a>
+     <div class="flex gap-3 pt-2">
+      <button id="mobileThemeToggle" type="button" class="theme-btn" aria-label="تبديل الوضع"><i data-lucide="sun" class="w-5 h-5"></i></button> <a data-template-id="mobile-cta" href="#courses" class="canva-button btn-primary px-5 py-3 rounded-full text-center font-semibold flex-1" style="background: linear-gradient(135deg, rgb(125, 104, 212), rgb(94, 184, 240)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">ابدأ الآن</a>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main>
+   <section id="home" class="hero site-bg pt-28">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-20 grid lg:grid-cols-2 gap-14 items-center relative z-10">
+     <div class="reveal show">
+      <div data-template-id="hero-kicker" class="canva-tag hero-kicker inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-semibold" style="background: rgba(125, 104, 212, 0.12); color: rgb(200, 187, 255); font-weight: 700; font-style: normal; font-size: 16px;">مستقبلك يبدأ من هنا</div>
+      <h1 data-template-id="hero-title" class="canva-text hero-title leading-[1.28] mb-5 max-w-2xl" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 50px; line-height: 1.25;">نتعلم اليوم لنصنع مستقبلًا أكثر ذكاءً</h1>
+      <p data-template-id="hero-description" class="canva-text leading-8 max-w-2xl mb-8" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.8;">في HM Academy بنجمع بين الكورسات العملية والمواد الدراسية الأساسية في تجربة تعليمية حديثة تساعد كل طالب على الفهم والتطبيق وبناء ثقته خطوة بخطوة.</p>
+      <div class="flex flex-col sm:flex-row gap-3 mb-10">
+       <a data-template-id="hero-primary-button" href="#courses" class="canva-button btn-primary px-7 py-4 rounded-full text-center font-semibold shine" style="background: linear-gradient(135deg, rgb(147, 127, 186), rgb(123, 72, 159), rgb(167, 108, 208)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">استكشف الكورسات</a> <a data-template-id="hero-secondary-button" href="#contact" class="canva-button btn-outline px-7 py-4 rounded-full text-center font-semibold" style="background: rgba(255, 255, 255, 0.04); color: rgb(244, 246, 255); font-weight: 700; font-style: normal; font-size: 16px;">تواصل معنا</a>
+      </div>
+      <div class="grid grid-cols-3 gap-3 max-w-xl">
+       <div class="stat-card rounded-2xl p-4 reveal show delay-1">
+        <div data-template-id="hero-stat-1-number" class="canva-text" style="color: rgb(169, 150, 255); font-weight: 800; font-style: normal; font-size: 22px;">+120</div>
+        <div data-template-id="hero-stat-1-label" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 12px;">طالب ومتعلّم</div>
+       </div>
+       <div class="stat-card rounded-2xl p-4 reveal show delay-2">
+        <div data-template-id="hero-stat-2-number" class="canva-text" style="color: rgb(127, 210, 255); font-weight: 800; font-style: normal; font-size: 22px;">9</div>
+        <div data-template-id="hero-stat-2-label" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 12px;">مسارات تعليمية</div>
+       </div>
+       <div class="stat-card rounded-2xl p-4 reveal show delay-3">
+        <div data-template-id="hero-stat-3-number" class="canva-text" style="color: rgb(215, 188, 126); font-weight: 800; font-style: normal; font-size: 22px;">24/7</div>
+        <div data-template-id="hero-stat-3-label" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 12px;">دعم ومتابعة</div>
+       </div>
+      </div>
+     </div>
+     <div class="reveal show">
+      <div id="heroVisual" class="hero-visual flex flex-col items-center gap-6">
+       <div class="academy-logo-wrapper">
+        <div class="academy-logo-glow"></div>
+        <div class="academy-logo-inner">
+         <img data-template-id="academy-logo" loading="lazy" class="canva-image w-96 h-96 object-contain" style="filter: drop-shadow(0 30px 60px rgba(125, 104, 212, 0.4)) drop-shadow(0 60px 100px rgba(94, 184, 240, 0.25)); transform: translateZ(20px);" src="5807523764428806203.jpg" alt="HASNAA MAHMOUD Academy logo with purple gradient design">
+        </div>
+       </div>
+       <div class="text-center">
+        <h2 data-template-id="hero-academy-name" class="canva-text mb-2" style="color: rgb(200, 187, 255); font-weight: 900; font-style: normal; font-size: 36px;">HASNAA MAHMOUD</h2>
+        <p data-template-id="hero-academy-tagline" class="canva-text" style="color: rgb(169, 179, 197); font-weight: 500; font-style: normal; font-size: 16px; letter-spacing: 0.08rem;">Teaching Today • Creating Tomorrow</p>
+       </div>
+       <div class="floating-badge one rounded-2xl px-4 py-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(124,224,195,.15);color:var(--success)">
+         <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <p data-template-id="hero-badge-1-title" class="canva-text text-sm font-semibold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 13px;">تعلم بذكاء</p>
+         <p data-template-id="hero-badge-1-text" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 10px;">AI &amp; Future Skills</p>
+        </div>
+       </div>
+       <div class="floating-badge two rounded-2xl px-4 py-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(119,202,255,.15);color:var(--secondary)">
+         <i data-lucide="rocket" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <p data-template-id="hero-badge-2-title" class="canva-text text-sm font-semibold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 13px;">ابدأ وانطلق</p>
+         <p data-template-id="hero-badge-2-text" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 10px;">Step by Step</p>
+        </div>
+       </div>
+       <div class="floating-badge three rounded-2xl px-4 py-3 flex items-center gap-3">
+  
+    
+        </div>
+        <div>
+         <p data-template-id="hero-badge-3-title" class="canva-text text-sm font-semibold" style="display: none; color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 13px;">إبداع مستمر</p>
+         <p data-template-id="hero-badge-3-text" class="canva-text text-xs mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 10px;"></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="about" class="py-20 section-muted">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="max-w-3xl mb-10 reveal">
+      <p data-template-id="about-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">من نحن</p>
+      <h2 data-template-id="about-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">أكاديمية حديثة تهتم بالفهم الحقيقي وبناء المستقبل</h2>
+      <p data-template-id="about-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">نؤمن أن التعلم مش مجرد شرح، لكنه تجربة كاملة فيها تبسيط وتشجيع وتطبيق عملي. لذلك نقدم للطلاب مسارات واضحة تجمع بين الدراسة، التكنولوجيا، والإبداع في بيئة قريبة منهم.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-5">
+      <article class="card rounded-3xl p-6 reveal delay-1">
+       <div class="icon-box w-12 h-12 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="book-open-check" class="w-6 h-6"></i>
+       </div>
+       <h3 data-template-id="value-1-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">تعليم مبسط</h3>
+       <p data-template-id="value-1-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">نحوّل المفاهيم الصعبة إلى خطوات سهلة وواضحة تناسب كل طالب.</p>
+      </article>
+      <article class="card rounded-3xl p-6 reveal delay-2">
+       <div class="icon-box w-12 h-12 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="brain-circuit" class="w-6 h-6"></i>
+       </div>
+       <h3 data-template-id="value-2-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">مهارات للمستقبل</h3>
+       <p data-template-id="value-2-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">نهتم بالبرمجة والذكاء الاصطناعي والمهارات الرقمية التي يحتاجها الجيل الجديد.</p>
+      </article>
+      <article class="card rounded-3xl p-6 reveal delay-3">
+       <div class="icon-box w-12 h-12 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="sparkles" class="w-6 h-6"></i>
+       </div>
+       <h3 data-template-id="value-3-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">تعلم بإبداع</h3>
+       <p data-template-id="value-3-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">نضيف روحًا ممتعة للتعلم من خلال أنشطة وتطبيقات ومشروعات عملية.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="courses" data-template-id="courses-section" class="canva-section py-20 relative overflow-hidden" style="background: rgb(33, 45, 71);">
+    <div class="orb two" style="bottom:-30px;left:5%;width:140px;height:140px;"></div>
+    <div class="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
+     <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+      <p data-template-id="courses-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">الكورسات التدريبية</p>
+      <h2 data-template-id="courses-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">طوّر مهاراتك واكتشف شغفك</h2>
+      <p data-template-id="courses-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">اختر من بين مجموعة كورسات عملية مصممة لتناسب اهتماماتك وتساعدك تبدأ بخطوات ثابتة وواضحة.</p>
+     </div>
+     <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-1">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="languages" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-1-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">اللغة الإنجليزية</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-1-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">من الأساسيات إلى المحادثة بثقة</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-1-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Grammar</p>
+          <p data-template-id="course-1-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Conversation</p>
+          <p data-template-id="course-1-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Pronunciation</p>
+          <p data-template-id="course-1-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Speaking Practice</p>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-2">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="brain-circuit" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-2-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">الذكاء الاصطناعي</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-2-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">ابدأ عالم AI بخطوات بسيطة</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-2-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• AI Basics</p>
+          <p data-template-id="course-2-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• AI Tools</p>
+          <p data-template-id="course-2-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Prompt Engineering</p>
+          <p data-template-id="course-2-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Practical Projects</p>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-3">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="code-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-3-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">البرمجة</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-3-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">فكر كالمبرمج وابدأ التطبيق</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-3-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Python Basics</p>
+          <p data-template-id="course-3-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Programming Logic</p>
+          <p data-template-id="course-3-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Scratch for Kids</p>
+          <p data-template-id="course-3-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Coding Projects</p>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-1">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="palette" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-4-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">التصميم الجرافيكي</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-4-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">اصنع أفكارك بصريًا</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-4-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Canva Design</p>
+          <p data-template-id="course-4-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Social Media Posts</p>
+          <p data-template-id="course-4-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Branding Basics</p>
+          <p data-template-id="course-4-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Creative Projects</p>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-2">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="image" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-5-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">الفوتوشوب</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-5-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">احترف تحرير الصور والتصاميم</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-5-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Basics &amp; Tools</p>
+          <p data-template-id="course-5-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Image Editing</p>
+          <p data-template-id="course-5-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Design Projects</p>
+          <p data-template-id="course-5-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Professional Tips</p>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="course-card rounded-[1.6rem] p-6 reveal delay-3">
+       <div class="relative z-10">
+        <div class="flex items-start justify-between gap-4 mb-5">
+         <div class="flex items-center gap-4">
+          <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center"><i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <div>
+           <div class="tiny-line mb-3"></div>
+           <h3 data-template-id="course-6-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">تطوير الويب</h3>
+          </div>
+         </div><button type="button" class="course-toggle theme-btn flex-shrink-0" aria-label="عرض التفاصيل"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+        </div>
+        <p data-template-id="course-6-subtitle" class="canva-text text-sm leading-7" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">بناء مواقع ويب احترافية</p>
+        <div class="course-details">
+         <div class="border-t pt-4 space-y-2" style="border-color:var(--line)">
+          <p data-template-id="course-6-lesson-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• HTML &amp; CSS</p>
+          <p data-template-id="course-6-lesson-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• JavaScript</p>
+          <p data-template-id="course-6-lesson-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Responsive Design</p>
+          <p data-template-id="course-6-lesson-4" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Deployment</p>
+         </div>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="subjects" data-template-id="subjects-section" class="canva-section py-20 section-muted relative overflow-hidden" style="background: rgb(30, 39, 65);">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+      <p data-template-id="subjects-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">المواد الدراسية</p>
+      <h2 data-template-id="subjects-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">شرح أكاديمي منظم بأسلوب أسهل</h2>
+      <p data-template-id="subjects-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">قسم خاص للمواد الأساسية التي يحتاجها الطلاب، مع شرح واضح ومتابعة تساعدهم على الفهم والتحصيل بثقة.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <article class="subject-card relative rounded-[1.6rem] p-7 reveal delay-1 overflow-hidden">
+       <div class="relative z-10">
+        <div class="icon-box w-16 h-16 rounded-2xl flex items-center justify-center mb-5"><i data-lucide="flask-conical" class="w-7 h-7"></i>
+        </div>
+        <h3 data-template-id="subject-1-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 21px;">الكيمياء</h3>
+        <p data-template-id="subject-1-text" class="canva-text leading-7 mb-5" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">شرح مبسط للمفاهيم والتفاعلات الكيميائية مع التركيز على الفهم وحل الأسئلة.</p>
+        <div class="space-y-2">
+         <p data-template-id="subject-1-point-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• شرح القوانين والمفاهيم</p>
+         <p data-template-id="subject-1-point-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• تدريبات وحل أسئلة</p>
+         <p data-template-id="subject-1-point-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• مراجعات قبل الامتحان</p>
+        </div>
+       </div>
+      </article>
+      <article class="subject-card relative rounded-[1.6rem] p-7 reveal delay-2 overflow-hidden">
+       <div class="relative z-10">
+        <div class="icon-box w-16 h-16 rounded-2xl flex items-center justify-center mb-5"><i data-lucide="atom" class="w-7 h-7"></i>
+        </div>
+        <h3 data-template-id="subject-2-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 21px;">العلوم</h3>
+        <p data-template-id="subject-2-text" class="canva-text leading-7 mb-5" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">تبسيط الدروس العلمية وربطها بالحياة اليومية حتى يصبح التعلم أسهل وأكثر متعة.</p>
+        <div class="space-y-2">
+         <p data-template-id="subject-2-point-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• شرح مبسط للدروس</p>
+         <p data-template-id="subject-2-point-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• أمثلة وتجارب توضيحية</p>
+         <p data-template-id="subject-2-point-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• متابعة مستمرة</p>
+        </div>
+       </div>
+      </article>
+      <article class="subject-card relative rounded-[1.6rem] p-7 reveal delay-3 overflow-hidden">
+       <div class="relative z-10">
+        <div class="icon-box w-16 h-16 rounded-2xl flex items-center justify-center mb-5"><i data-lucide="monitor" class="w-7 h-7"></i>
+        </div>
+        <h3 data-template-id="subject-3-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 21px;">الكمبيوتر و ICDL</h3>
+        <p data-template-id="subject-3-text" class="canva-text leading-7 mb-5" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">أساس قوي في استخدام الكمبيوتر والبرامج الأساسية والمهارات الرقمية المهمة.</p>
+        <div class="space-y-2">
+         <p data-template-id="subject-3-point-1" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• Word و Excel</p>
+         <p data-template-id="subject-3-point-2" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• PowerPoint والإنترنت</p>
+         <p data-template-id="subject-3-point-3" class="canva-text text-sm" style="color: rgb(198, 206, 227); font-weight: 400; font-style: normal; font-size: 16px;">• مهارات عملية مهمة</p>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="testimonials" class="py-20">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="text-center max-w-3xl mx-auto mb-8 reveal">
+      <p data-template-id="testimonials-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">آراء نفتخر بها</p>
+      <h2 data-template-id="testimonials-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">ماذا يقول طلابنا وأولياء الأمور؟</h2>
+      <p data-template-id="testimonials-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">أكبر دليل على نجاحنا هو تطور طلابنا ورضا أسرهم عن التجربة التعليمية داخل الأكاديمية.</p>
+     </div>
+     <div class="flex items-center justify-center gap-3 mb-10 reveal">
+      <div class="stars flex gap-1">
+       <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
+      </div>
+      <p data-template-id="testimonials-rating" class="canva-text text-sm font-semibold" style="color: rgb(216, 222, 240); font-weight: 600; font-style: normal; font-size: 14px;">تقييم 4.9 من 5 من طلابنا وأولياء الأمور</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6">
+      <article class="testimonial-card rounded-3xl p-7 reveal delay-1">
+       <div class="quote-mark">
+        “
+       </div>
+       <p data-template-id="testimonial-1-text" class="canva-text leading-8 mb-6" style="color: rgb(217, 223, 240); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">بنتي بقت تحب المذاكرة أكتر جدًا، وطريقة الشرح بسيطة وواضحة ومختلفة فعلًا عن أي مكان تاني.</p>
+       <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center icon-box"><i data-lucide="user" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <h3 data-template-id="testimonial-1-name" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 17px;">أ. منى أحمد</h3>
+         <p data-template-id="testimonial-1-role" class="canva-text text-sm mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">ولية أمر</p>
+        </div>
+       </div>
+      </article>
+      <article class="testimonial-card rounded-3xl p-7 reveal delay-2">
+       <div class="quote-mark">
+        “
+       </div>
+       <p data-template-id="testimonial-2-text" class="canva-text leading-8 mb-6" style="color: rgb(217, 223, 240); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">أكتر حاجة عجبتني إن الكورس كان عملي ومش مجرد كلام، قدرت أطبق بنفسي واتعلمت حاجات جديدة جدًا.</p>
+       <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center icon-box"><i data-lucide="user" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <h3 data-template-id="testimonial-2-name" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 17px;">يوسف خالد</h3>
+         <p data-template-id="testimonial-2-role" class="canva-text text-sm mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">طالب برمجة</p>
+        </div>
+       </div>
+      </article>
+      <article class="testimonial-card rounded-3xl p-7 reveal delay-3">
+       <div class="quote-mark">
+        “
+       </div>
+       <p data-template-id="testimonial-3-text" class="canva-text leading-8 mb-6" style="color: rgb(217, 223, 240); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">الشرح منظم والمتابعة ممتازة، وده فرق جدًا مع ابني في الكيمياء والعلوم خلال فترة قصيرة.</p>
+       <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center icon-box"><i data-lucide="user" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <h3 data-template-id="testimonial-3-name" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 17px;">أ. هبة محمود</h3>
+         <p data-template-id="testimonial-3-role" class="canva-text text-sm mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">ولية أمر</p>
+        </div>
+       </div>
+      </article>
+      <article class="testimonial-card rounded-3xl p-7 reveal delay-4">
+       <div class="quote-mark">
+        “
+       </div>
+       <p data-template-id="testimonial-4-text" class="canva-text leading-8 mb-6" style="color: rgb(217, 223, 240); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">تعلمت تصميم وبرمجة بطريقة ممتعة، وحسيت إني بعمل حاجة مفيدة ومختلفة من أول شهر.</p>
+       <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center icon-box"><i data-lucide="user" class="w-5 h-5"></i>
+        </div>
+        <div>
+         <h3 data-template-id="testimonial-4-name" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 17px;">سارة محمد</h3>
+         <p data-template-id="testimonial-4-role" class="canva-text text-sm mt-1" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">طالبة</p>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="services" class="py-20 section-muted">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+      <p data-template-id="services-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">أكثر من تعليم</p>
+      <h2 data-template-id="services-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">خدمات إبداعية بروح رقمية حديثة</h2>
+      <p data-template-id="services-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">نساعد الأفراد والمشروعات الصغيرة على الظهور بشكل احترافي من خلال حلول إبداعية بسيطة وفعالة.</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="card rounded-3xl p-6 reveal delay-1"><i data-lucide="clapperboard" class="w-8 h-8 mb-5" style="color:var(--primary)"></i>
+       <h3 data-template-id="service-1-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">AI Video Creation</h3>
+       <p data-template-id="service-1-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">فيديوهات ذكية ومحتوى بصري مناسب للسوشيال ميديا.</p>
+      </article>
+      <article class="card rounded-3xl p-6 reveal delay-2"><i data-lucide="pen-tool" class="w-8 h-8 mb-5" style="color:var(--gold)"></i>
+       <h3 data-template-id="service-2-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">Brand Design</h3>
+       <p data-template-id="service-2-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">هوية بصرية، شعارات، وبوستات تعكس شخصية مشروعك.</p>
+      </article>
+      <article class="card rounded-3xl p-6 reveal delay-3"><i data-lucide="layout-template" class="w-8 h-8 mb-5" style="color:var(--secondary)"></i>
+       <h3 data-template-id="service-3-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">Website Design</h3>
+       <p data-template-id="service-3-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">صفحات تعريفية ومواقع بسيطة بتجربة استخدام أنيقة.</p>
+      </article>
+      <article class="card rounded-3xl p-6 reveal delay-4"><i data-lucide="megaphone" class="w-8 h-8 mb-5" style="color:var(--success)"></i>
+       <h3 data-template-id="service-4-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">Creative Marketing</h3>
+       <p data-template-id="service-4-text" class="canva-text leading-7" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.7;">أفكار تسويقية ومحتوى يساعدك على الوصول بشكل أفضل.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="py-16">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div data-template-id="cta-section" class="canva-banner cta-glow rounded-[2rem] px-6 md:px-10 py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 reveal" style="background: rgb(119, 87, 179);">
+      <div class="relative z-10">
+       <p data-template-id="cta-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(232, 226, 255); font-weight: 700; font-style: normal; font-size: 14px;">ابدأ رحلتك</p>
+       <h2 data-template-id="cta-title" class="canva-text mb-3" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 28px;">جاهز تتعلم حاجة جديدة وتطور نفسك؟</h2>
+       <p data-template-id="cta-description" class="canva-text leading-7 max-w-2xl" style="color: rgb(245, 247, 255); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.7;">تواصل معنا الآن واعرف الكورس أو المادة المناسبة ليك.</p>
+      </div><a data-template-id="cta-button" href="https://wa.me/201018668376" target="_blank" rel="noopener noreferrer" class="canva-button relative z-10 px-7 py-4 rounded-full font-semibold whitespace-nowrap shine" style="background: rgb(255, 255, 255); color: rgb(93, 82, 168); font-weight: 700; font-style: normal; font-size: 16px;">تواصل عبر واتساب</a>
+     </div>
+    </div>
+   </section>
+   <section id="contact" class="py-20 section-muted">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+      <p data-template-id="contact-kicker" class="canva-text text-sm font-semibold mb-3" style="color: rgb(169, 150, 255); font-weight: 700; font-style: normal; font-size: 14px;">ابقَ متصلًا بنا</p>
+      <h2 data-template-id="contact-title" class="canva-text mb-4" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px;">طرق التواصل المتاحة</h2>
+      <p data-template-id="contact-description" class="canva-text leading-8" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.8;">اختر الطريقة التي تناسبك للتواصل معنا مباشرة. نحن هنا للإجابة على كل أسئلتك.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="card rounded-3xl p-8 reveal delay-1 flex flex-col items-center text-center">
+       <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="message-circle" class="w-7 h-7"></i>
+       </div>
+       <h3 data-template-id="contact-whatsapp-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">واتساب</h3>
+       <p data-template-id="contact-whatsapp-text" class="canva-text text-sm mb-4" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 13px; line-height: 1.6;">تواصل معنا مباشرة على WhatsApp</p><a data-template-id="contact-whatsapp-link" href="https://wa.me/201018668376" target="_blank" rel="noopener noreferrer" class="canva-link font-semibold" style="color: rgb(157, 137, 255); font-weight: 600; font-style: normal; font-size: 16px;">01018668376</a>
+      </div>
+      <div class="card rounded-3xl p-8 reveal delay-2 flex flex-col items-center text-center">
+       <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="phone" class="w-7 h-7"></i>
+       </div>
+       <h3 data-template-id="contact-phone-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">تليجرام </h3>
+       <p data-template-id="contact-phone-text" class="canva-text text-sm mb-4" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 13px; line-height: 1.6;">تواصل معنا علي تليجرام</p><a data-template-id="contact-phone-link" href="tel:01018668376" class="canva-link font-semibold" style="color: rgb(157, 137, 255); font-weight: 600; font-style: normal; font-size: 16px;">01018668376</a>
+      </div>
+      <div class="card rounded-3xl p-8 reveal delay-3 flex flex-col items-center text-center">
+       <div class="icon-box w-14 h-14 rounded-2xl flex items-center justify-center mb-4"><i data-lucide="mail" class="w-7 h-7"></i>
+       </div>
+       <h3 data-template-id="contact-email-title" class="canva-text mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">البريد الإلكتروني</h3>
+       <p data-template-id="contact-email-text" class="canva-text text-sm mb-4" style="color: rgb(184, 192, 216); font-weight: 400; font-style: normal; font-size: 13px; line-height: 1.6;">أرسل لنا بريدًا إلكترونيًا</p><a data-template-id="contact-email-link" href="mailto:hasnayhamdy33@gmail.com" class="canva-link font-semibold" style="color: rgb(157, 137, 255); font-weight: 600; font-style: normal; font-size: 16px;">hasnayhamdy33@gmail.com</a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer data-template-id="footer-section" class="canva-footer py-7 border-t" style="border-color: var(--line); background: rgb(26, 31, 58);">
+   <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row items-center justify-between gap-3">
+    <p data-template-id="footer-copy" class="canva-text text-sm" style="color: rgb(174, 182, 207); font-weight: 400; font-style: normal; font-size: 13px;">© 2026 HM Academy. جميع الحقوق محفوظة.</p>
+    <p data-template-id="footer-note" class="canva-text text-sm" style="color: rgb(157, 137, 255); font-weight: 600; font-style: normal; font-size: 13px;">Learn • Create • Build • Grow</p>
+   </div>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      lucide.createIcons();
+
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+
+      function setTheme(isLight){
+        body.classList.toggle('light', isLight);
+        const iconName = isLight ? 'moon' : 'sun';
+        document.querySelectorAll('#themeToggle i, #mobileThemeToggle i').forEach(icon=>icon.setAttribute('data-lucide',iconName));
+        lucide.createIcons();
+      }
+      themeToggle.addEventListener('click',()=>setTheme(!body.classList.contains('light')));
+      mobileThemeToggle.addEventListener('click',()=>setTheme(!body.classList.contains('light')));
+
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>mobileMenu.classList.add('hidden')));
+
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('show'); });
+      },{threshold:.14});
+      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+      document.querySelectorAll('.course-card').forEach(card=>{
+        const toggle = card.querySelector('.course-toggle');
+        toggle.addEventListener('click',()=>{
+          const isActive = card.classList.contains('active');
+          document.querySelectorAll('.course-card').forEach(c=>c.classList.remove('active'));
+          if(!isActive) card.classList.add('active');
+        });
+      });
+
+      const heroVisual = document.getElementById('heroVisual');
+      const hero = document.getElementById('home');
+      if(heroVisual && hero){
+        hero.addEventListener('mousemove',(e)=>{
+          const rect = hero.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - .5;
+          const y = (e.clientY - rect.top) / rect.height - .5;
+          heroVisual.style.transform = `rotateY(${x * -5}deg) rotateX(${y * 4}deg) translateY(-2px)`;
+        });
+        hero.addEventListener('mouseleave',()=>{ heroVisual.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a03ab8444b4efe98',t:'MTc4MDExMjQ1MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
